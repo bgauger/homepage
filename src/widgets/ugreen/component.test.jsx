@@ -52,7 +52,7 @@ describe("widgets/ugreen/component", () => {
             cpuTemp: 45,
             netRx: 1024000,
             netTx: 512000,
-            cpuFan: 1200,
+            fanSpeed: 1200,
             diskRead: 2048000,
             diskWrite: 1024000,
           },
@@ -81,7 +81,7 @@ describe("widgets/ugreen/component", () => {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
       if (endpoint === "stats") {
         return {
-          data: { cpu: 10, mem: 20, cpuTemp: 40, netRx: 1000, netTx: 500, cpuFan: 1200, diskRead: 0, diskWrite: 0 },
+          data: { cpu: 10, mem: 20, cpuTemp: 40, netRx: 1000, netTx: 500, fanSpeed: 1200, diskRead: 0, diskWrite: 0 },
           error: undefined,
         };
       }

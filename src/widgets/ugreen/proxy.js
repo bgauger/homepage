@@ -46,7 +46,9 @@ async function login(widget, service) {
     // UGOS sends mislabeled PEM: header says PKCS#1 but data is SPKI
     keyPem = keyPem.replace("BEGIN RSA PUBLIC KEY", "BEGIN PUBLIC KEY").replace("END RSA PUBLIC KEY", "END PUBLIC KEY");
     const publicKey = crypto.createPublicKey({ key: keyPem, format: "pem" });
-    encryptedPassword = crypto.publicEncrypt({ key: publicKey, padding: crypto.constants.RSA_PKCS1_PADDING }, Buffer.from(password)).toString("base64");
+    encryptedPassword = crypto
+      .publicEncrypt({ key: publicKey, padding: crypto.constants.RSA_PKCS1_PADDING }, Buffer.from(password))
+      .toString("base64");
   } catch (e) {
     logger.error("Failed to encrypt password for UGREEN NAS: %s", e.message);
     return [500, null];
@@ -83,9 +85,12 @@ async function login(widget, service) {
   }
 
   const token = loginData.data?.token;
-  if (token) {
-    cache.put(`${tokenCacheKey}.${service}`, token);
+  if (!token) {
+    logger.error("UGREEN login succeeded but no token returned");
+    return [401, null];
   }
+
+  cache.put(`${tokenCacheKey}.${service}`, token);
 
   return [200, token];
 }

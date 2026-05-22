@@ -15,7 +15,7 @@ const widget = {
         netTx: data.data?.net?.series?.[0]?.send_rate,
         diskRead: data.data?.disk?.series?.[0]?.read_rate,
         diskWrite: data.data?.disk?.series?.[0]?.write_rate,
-        cpuFan: data.data?.overview?.cpu_fan?.[0]?.speed,
+        fanSpeed: data.data?.overview?.cpu_fan?.[0]?.speed,
         deviceFans: data.data?.overview?.device_fan,
         diskTemps: data.data?.disk?.series?.slice(1)?.map((d) => ({
           name: d.name,

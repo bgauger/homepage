@@ -50,7 +50,7 @@ export default function Component({ service }) {
       <Block label="ugreen.cpuTemp" value={`${t("common.number", { value: statsData.cpuTemp })} °C`} />
       <Block label="ugreen.netRx" value={t("common.byterate", { value: statsData.netRx })} />
       <Block label="ugreen.netTx" value={t("common.byterate", { value: statsData.netTx })} />
-      <Block label="ugreen.fanSpeed" value={`${t("common.number", { value: statsData.cpuFan })} RPM`} />
+      <Block label="ugreen.fanSpeed" value={`${t("common.number", { value: statsData.fanSpeed })} RPM`} />
       <Block label="ugreen.diskRead" value={t("common.byterate", { value: statsData.diskRead })} />
       <Block label="ugreen.diskWrite" value={t("common.byterate", { value: statsData.diskWrite })} />
     </Container>

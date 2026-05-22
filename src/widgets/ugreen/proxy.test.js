@@ -133,11 +133,7 @@ describe("widgets/ugreen/proxy", () => {
       password: "secret",
     });
 
-    httpProxy.mockResolvedValueOnce([
-      200,
-      "application/json",
-      Buffer.from(JSON.stringify({ code: 200, data: {} })),
-    ]);
+    httpProxy.mockResolvedValueOnce([200, "application/json", Buffer.from(JSON.stringify({ code: 200, data: {} }))]);
 
     const req = {
       query: { group: "g", service: "svc", endpoint: "ugreen/v1/taskmgr/stat/get_all", index: "0" },
@@ -163,11 +159,7 @@ describe("widgets/ugreen/proxy", () => {
 
     httpProxy
       // First API call returns code 1024
-      .mockResolvedValueOnce([
-        200,
-        "application/json",
-        Buffer.from(JSON.stringify({ code: 1024 })),
-      ])
+      .mockResolvedValueOnce([200, "application/json", Buffer.from(JSON.stringify({ code: 1024 }))])
       // Re-auth: verify/check
       .mockResolvedValueOnce([
         200,
